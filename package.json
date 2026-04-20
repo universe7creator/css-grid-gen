@@ -1,0 +1,14 @@
+{
+  "name": "css-grid-gen",
+  "version": "1.0.0",
+  "description": "Visual CSS Grid layout builder with drag-drop interface and live preview",
+  "main": "api/process.js",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "vercel-build": "echo 'Build complete'"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

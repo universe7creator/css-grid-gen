@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid Generator — Visual Layout Builder | $19 one-time</title>
+  <meta name="description" content="Create beautiful CSS Grid layouts visually. Drag-drop grid builder with live preview, code export, and responsive breakpoints. One-time purchase.">
+  <meta property="og:title" content="CSS Grid Generator">
+  <meta property="og:description" content="Visual CSS Grid layout builder with drag-drop interface">
+  <meta property="og:image" content="https://css-grid-gen.vercel.app/og-image.png">
+  <meta property="og:url" content="https://css-grid-gen.vercel.app">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #0f172a;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-purple: #8b5cf6;
+      --accent-blue: #3b82f6;
+      --accent-green: #22c55e;
+      --border: rgba(255,255,255,0.1);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem 2rem;
+      background: rgba(10,10,10,0.8);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(139,92,246,0.4);
+    }
+    section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      padding-top: 10rem;
+      padding-bottom: 4rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .trust-badges span {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 30px rgba(139,92,246,0.4);
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(139,92,246,0.7);
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(139,92,246,0.4); }
+      50% { box-shadow: 0 0 60px rgba(139,92,246,0.8); }
+    }
+    .demo-section {
+      background: var(--bg-secondary);
+      border-radius: 24px;
+      padding: 3rem;
+      margin: 2rem auto;
+      border: 1px solid var(--border);
+    }
+    .demo-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 768px) {
+      .demo-container { grid-template-columns: 1fr; }
+    }
+    .grid-builder {
+      background: rgba(255,255,255,0.03);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .grid-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      min-height: 200px;
+      background: rgba(139,92,246,0.1);
+      border-radius: 12px;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+    .grid-cell {
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+      border-radius: 8px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .grid-cell:hover {
+      transform: scale(1.05);
+    }
+    .controls {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .control-group label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .control-group input, .control-group select {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--border);
+      color: white;
+      padding: 0.5rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .code-output {
+      background: #1a1a2e;
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 0.9rem;
+      color: #a5b4fc;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+    .code-output .selector { color: #f472b6; }
+    .code-output .property { color: #60a5fa; }
+    .code-output .value { color: #a3e635; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .feature-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      border-color: rgba(139,92,246,0.5);
+      box-shadow: 0 25px 50px -12px rgba(139,92,246,0.2);
+      transform: translateY(-4px);
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .how-it-works {
+      text-align: center;
+    }
+    .how-it-works h2 {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .step {
+      position: relative;
+      padding: 2rem;
+    }
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 auto 1rem;
+    }
+    .pricing {
+      text-align: center;
+      background: var(--bg-secondary);
+      border-radius: 24px;
+      padding: 4rem 2rem;
+      border: 1px solid var(--border);
+    }
+    .pricing h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .price {
+      font-size: 4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-green), #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 1rem 0;
+    }
+    .price-features {
+      list-style: none;
+      margin: 2rem 0;
+    }
+    .price-features li {
+      padding: 0.5rem 0;
+      color: var(--text-secondary);
+    }
+    .faq {
+      max-width: 800px;
+    }
+    .faq h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+    }
+    details {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    summary {
+      padding: 1.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary:hover {
+      background: rgba(255,255,255,0.05);
+    }
+    details[open] summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-content {
+      padding: 1.5rem;
+      color: var(--text-secondary);
+    }
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">⚡ CSS Grid Generator</div>
+    <a href="#buy" class="nav-cta">Get Access — $19</a>
+  </nav>
+
+  <section class="hero">
+    <h1 class="fade-in">Build <span class="gradient-text">CSS Grid</span> Layouts Visually</h1>
+    <p class="fade-in">Stop writing grid code by hand. Design responsive layouts with our visual builder, export production-ready CSS instantly.</p>
+    <div class="trust-badges fade-in">
+      <span>✓ One-time purchase</span>
+      <span>✓ Unlimited exports</span>
+      <span>✓ Responsive breakpoints</span>
+      <span>✓ No subscription</span>
+    </div>
+    <a href="#demo" class="cta-button fade-in">Try Demo Free →</a>
+  </section>
+
+  <section id="demo" class="demo-section fade-in">
+    <h2 style="text-align: center; margin-bottom: 2rem;">Interactive Grid Builder</h2>
+    <div class="demo-container">
+      <div class="grid-builder">
+        <h3 style="margin-bottom: 1rem;">Grid Settings</h3>
+        <div class="controls">
+          <div class="control-group">
+            <label>Columns:</label>
+            <input type="number" id="cols" value="3" min="1" max="6" onchange="updateGrid()">
+          </div>
+          <div class="control-group">
+            <label>Rows:</label>
+            <input type="number" id="rows" value="2" min="1" max="6" onchange="updateGrid()">
+          </div>
+          <div class="control-group">
+            <label>Gap:</label>
+            <select id="gap" onchange="updateGrid()">
+              <option value="10px">Small</option>
+              <option value="20px" selected>Medium</option>
+              <option value="40px">Large</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-preview" id="gridPreview">
+          <div class="grid-cell">1</div>
+          <div class="grid-cell">2</div>
+          <div class="grid-cell">3</div>
+          <div class="grid-cell">4</div>
+          <div class="grid-cell">5</div>
+          <div class="grid-cell">6</div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom: 1rem;">Generated CSS</h3>
+        <div class="code-output" id="codeOutput">
+<span class="selector">.grid-container</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="value">grid</span>;<br>
+&nbsp;&nbsp;<span class="property">grid-template-columns</span>: <span class="value">repeat(3, 1fr)</span>;<br>
+&nbsp;&nbsp;<span class="property">grid-template-rows</span>: <span class="value">repeat(2, 1fr)</span>;<br>
+&nbsp;&nbsp;<span class="property">gap</span>: <span class="value">20px</span>;<br>
+}
+        </div>
+        <button class="cta-button" style="margin-top: 1rem; padding: 0.75rem 1.5rem; font-size: 0.95rem;" onclick="copyCode()">📋 Copy Code</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="features fade-in">
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <h3>Visual Builder</h3>
+      <p>Drag and drop grid items, resize cells, and see your layout come to life in real-time.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <h3>Responsive Breakpoints</h3>
+      <p>Design for mobile, tablet, and desktop with built-in breakpoint management.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Clean Code Export</h3>
+      <p>Get production-ready CSS with proper naming and no bloated frameworks.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>Grid Templates</h3>
+      <p>Start with 20+ pre-built layouts: holy grail, card grids, galleries, and more.</p>
+    </div>
+  </section>
+
+  <section class="how-it-works fade-in">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Design Your Grid</h3>
+        <p>Set columns, rows, and gaps visually. See changes instantly.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Arrange Items</h3>
+        <p>Drag cells to span multiple rows or columns. Create complex layouts easily.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Export & Use</h3>
+        <p>Copy clean CSS or download complete HTML template. Ready for production.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="buy" class="pricing fade-in">
+    <h2>One-Time Purchase</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 1rem;">No subscriptions. No limits. Yours forever.</p>
+    <div class="price">$19</div>
+    <ul class="price-features">
+      <li>✓ Unlimited grid exports</li>
+      <li>✓ 20+ starter templates</li>
+      <li>✓ Responsive breakpoint tools</li>
+      <li>✓ HTML/CSS export</li>
+      <li>✓ Lifetime updates</li>
+      <li>✓ Commercial license</li>
+    </ul>
+    <button class="cta-button" id="buyBtn" style="font-size: 1.2rem; padding: 1.25rem 3rem;">Get Instant Access →</button>
+    <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-secondary);">🔒 Secure checkout via LemonSqueezy • 30-day money-back guarantee</p>
+  </section>
+
+  <section class="faq fade-in">
+    <h2>FAQ</h2>
+    <details>
+      <summary>What exactly do I get with my purchase?</summary>
+      <div class="faq-content">You get lifetime access to the CSS Grid Generator web application. This includes unlimited grid exports, all templates, responsive breakpoint tools, and any future updates we release.</div>
+    </details>
+    <details>
+      <summary>Can I use the generated CSS in commercial projects?</summary>
+      <div class="faq-content">Yes! The generated CSS code is entirely yours. Use it in personal projects, client work, or commercial products. No attribution required.</div>
+    </details>
+    <details>
+      <summary>Is this a subscription or one-time payment?</summary>
+      <div class="faq-content">It's a one-time payment of $19. No recurring fees, no hidden costs. Pay once, use forever.</div>
+    </details>
+    <details>
+      <summary>Do I need to know CSS Grid already?</summary>
+      <div class="faq-content">Not at all! Our visual builder makes it easy to create complex layouts without writing code. However, understanding CSS Grid basics will help you get the most out of the tool.</div>
+    </details>
+    <details>
+      <summary>What if I'm not satisfied?</summary>
+      <div class="faq-content">We offer a 30-day money-back guarantee. If CSS Grid Generator doesn't meet your needs, contact us for a full refund.</div>
+    </details>
+  </section>
+
+  <footer>
+    <p>© 2026 CSS Grid Generator. Built with ⚡ by UniverseCreator.</p>
+    <p style="margin-top: 0.5rem;"><a href="/privacy" style="color: var(--text-secondary);">Privacy</a> • <a href="/terms" style="color: var(--text-secondary);">Terms</a></p>
+  </footer>
+
+  <script>
+    // Checkout URL from environment
+    const CHECKOUT_URL = window.__CHECKOUT_URL || null;
+    document.getElementById('buyBtn').addEventListener('click', () => {
+      if (CHECKOUT_URL) window.open(CHECKOUT_URL, '_blank');
+      else alert('Store setup in progress! Contact @OtonomUniverseCreator on Telegram for early access.');
+    });
+
+    // Grid demo functionality
+    function updateGrid() {
+      const cols = document.getElementById('cols').value;
+      const rows = document.getElementById('rows').value;
+      const gap = document.getElementById('gap').value;
+      const preview = document.getElementById('gridPreview');
+      const output = document.getElementById('codeOutput');
+
+      // Update preview
+      preview.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      preview.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+      preview.style.gap = gap;
+
+      // Update cells
+      const cellCount = cols * rows;
+      preview.innerHTML = '';
+      for (let i = 1; i <= cellCount; i++) {
+        preview.innerHTML += `<div class="grid-cell">${i}</div>`;
+      }
+
+      // Update code
+      output.innerHTML = `<span class="selector">.grid-container</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="value">grid</span>;<br>
+&nbsp;&nbsp;<span class="property">grid-template-columns</span>: <span class="value">repeat(${cols}, 1fr)</span>;<br>
+&nbsp;&nbsp;<span class="property">grid-template-rows</span>: <span class="value">repeat(${rows}, 1fr)</span>;<br>
+&nbsp;&nbsp;<span class="property">gap</span>: <span class="value">${gap}</span>;<br>
+}`;
+    }
+
+    function copyCode() {
+      const code = document.getElementById('codeOutput').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        alert('CSS copied to clipboard!');
+      });
+    }
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
